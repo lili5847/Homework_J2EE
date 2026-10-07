@@ -1,0 +1,29 @@
+<ui:composition xmlns="http://www.w3.org/1999/xhtml"
+                xmlns:h="jakarta.faces.html"
+                xmlns:f="jakarta.faces.core"
+                xmlns:ui="jakarta.faces.facelets"
+                template="/template.xhtml">
+  <ui:define name="content">
+    <h3>Manage Departments</h3>
+    <h:messages infoStyle="color:#166534" errorStyle="color:#b91c1c"/>
+
+    <h:form styleClass="box">
+      Code <h:inputText value="#{departmentBean.current.code}" required="true" maxlength="10" size="6"/>
+      Name <h:inputText value="#{departmentBean.current.name}" required="true"/>
+      <h:commandButton value="Save" action="#{departmentBean.save}"/>
+      <h:link outcome="departments" value="Cancel"/>
+    </h:form>
+
+    <h:form>
+      <h:dataTable value="#{departmentBean.departments}" var="d" styleClass="grid">
+        <h:column><f:facet name="header">Code</f:facet>#{d.code}</h:column>
+        <h:column><f:facet name="header">Name</f:facet>#{d.name}</h:column>
+        <h:column>
+          <h:commandLink value="Edit" action="#{departmentBean.edit(d)}"/> |
+          <h:commandLink value="Delete" action="#{departmentBean.delete(d)}"
+                         onclick="return confirm('Delete this department?');"/>
+        </h:column>
+      </h:dataTable>
+    </h:form>
+  </ui:define>
+</ui:composition>

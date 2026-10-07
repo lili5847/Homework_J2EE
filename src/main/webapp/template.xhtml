@@ -1,0 +1,50 @@
+<!DOCTYPE html>
+<html xmlns="http://www.w3.org/1999/xhtml"
+      xmlns:h="jakarta.faces.html"
+      xmlns:ui="jakarta.faces.facelets">
+<h:head>
+  <title>Employee Management</title>
+  <style>
+    body { font-family: Arial, sans-serif; margin: 30px 60px; }
+    .layout { display: flex; gap: 30px; }
+    .menu { width: 200px; }
+    .menu a { display: block; padding: 10px; border: 1px solid #ddd; color: #222; text-decoration: none; }
+    .menu a.active { background: #0d3fdc; color: #fff; }
+    .content { flex: 1; }
+    .cards { display: flex; gap: 16px; margin: 20px 0; }
+    .card { flex: 1; padding: 14px; border-radius: 4px; color: #fff; }
+    .card small { font-weight: bold; }
+    .card b { display: block; font-size: 30px; margin-top: 6px; }
+    .badge { background: #111; color: #fff; padding: 2px 8px; border-radius: 4px; font-size: 12px; }
+    .box { background: #f6f6f6; padding: 12px; margin-bottom: 16px; }
+    .box input, .box select { margin-right: 10px; }
+    .grid { border-collapse: collapse; width: 100%; }
+    .grid th, .grid td { border: 1px solid #ddd; padding: 8px; text-align: left; }
+    .grid th { background: #eee; }
+  </style>
+</h:head>
+<h:body>
+  <h:form>
+    <div style="display:flex;justify-content:space-between;">
+      <h2>Employee Management Dashboard</h2>
+      <h:commandButton value="Logout" action="#{authBean.logout}"/>
+    </div>
+  </h:form>
+
+  <div class="layout">
+    <div class="menu">
+      <h:link outcome="dashboard" value="My Profile"
+              styleClass="#{view.viewId == '/dashboard.xhtml' ? 'active' : ''}"/>
+      <h:link outcome="employees" value="Manage Employees"
+              styleClass="#{view.viewId == '/employees.xhtml' ? 'active' : ''}"/>
+      <h:link outcome="users" value="Manage System Users" rendered="#{authBean.superAdmin}"
+              styleClass="#{view.viewId == '/users.xhtml' ? 'active' : ''}"/>
+      <h:link outcome="departments" value="Manage Departments"
+              styleClass="#{view.viewId == '/departments.xhtml' ? 'active' : ''}"/>
+    </div>
+    <div class="content">
+      <ui:insert name="content"/>
+    </div>
+  </div>
+</h:body>
+</html>

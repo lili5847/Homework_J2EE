@@ -1,0 +1,29 @@
+<ui:composition xmlns="http://www.w3.org/1999/xhtml"
+                xmlns:h="jakarta.faces.html"
+                xmlns:f="jakarta.faces.core"
+                xmlns:ui="jakarta.faces.facelets"
+                xmlns:p="http://primefaces.org/ui"
+                template="/template.xhtml">
+  <ui:define name="content">
+    <h3>Welcome back, #{authBean.loggedUser} !</h3>
+    <p>Your role level is assigned to: <span class="badge">#{authBean.role}</span></p>
+
+    <div class="cards">
+      <div class="card" style="background:#0d3fdc;">
+        <small>Total Employees</small>
+        <b>#{dashboardBean.totalEmployees} persons</b>
+      </div>
+      <div class="card" style="background:#166534;">
+        <small>Total Payroll</small>
+        <b><h:outputText value="#{dashboardBean.totalPayroll}"><f:convertNumber pattern="$#,##0.00"/></h:outputText></b>
+      </div>
+      <div class="card" style="background:#e0a800;color:#111;">
+        <small>Average Salary/Person</small>
+        <b><h:outputText value="#{dashboardBean.averageSalary}"><f:convertNumber pattern="$#,##0.00"/></h:outputText></b>
+      </div>
+    </div>
+
+    <h4 style="text-align:center;">Employee by Department</h4>
+    <p:chart type="pie" model="#{dashboardBean.pieModel}" style="width:420px;height:420px;margin:auto;"/>
+  </ui:define>
+</ui:composition>

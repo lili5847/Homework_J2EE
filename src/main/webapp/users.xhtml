@@ -1,0 +1,34 @@
+<ui:composition xmlns="http://www.w3.org/1999/xhtml"
+                xmlns:h="jakarta.faces.html"
+                xmlns:f="jakarta.faces.core"
+                xmlns:ui="jakarta.faces.facelets"
+                template="/template.xhtml">
+  <ui:define name="content">
+    <h3>Manage System Users</h3>
+    <h:messages infoStyle="color:#166534" errorStyle="color:#b91c1c"/>
+
+    <h:form styleClass="box">
+      Username <h:inputText value="#{userBean.current.username}" required="true" maxlength="50"/>
+      Password <h:inputSecret value="#{userBean.password}"/> <small>(leave blank to keep the current one)</small>
+      Role
+      <h:selectOneMenu value="#{userBean.current.role}" required="true">
+        <f:selectItem itemLabel="-- select --" noSelectionOption="true"/>
+        <f:selectItems value="#{userBean.roles}"/>
+      </h:selectOneMenu>
+      <h:commandButton value="Save" action="#{userBean.save}"/>
+      <h:link outcome="users" value="Cancel"/>
+    </h:form>
+
+    <h:form>
+      <h:dataTable value="#{userBean.users}" var="u" styleClass="grid">
+        <h:column><f:facet name="header">Username</f:facet>#{u.username}</h:column>
+        <h:column><f:facet name="header">Role</f:facet>#{u.role}</h:column>
+        <h:column>
+          <h:commandLink value="Edit" action="#{userBean.edit(u)}"/> |
+          <h:commandLink value="Delete" action="#{userBean.delete(u)}"
+                         onclick="return confirm('Delete this user?');"/>
+        </h:column>
+      </h:dataTable>
+    </h:form>
+  </ui:define>
+</ui:composition>

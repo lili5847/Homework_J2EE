@@ -1,0 +1,39 @@
+<ui:composition xmlns="http://www.w3.org/1999/xhtml"
+                xmlns:h="jakarta.faces.html"
+                xmlns:f="jakarta.faces.core"
+                xmlns:ui="jakarta.faces.facelets"
+                template="/template.xhtml">
+  <ui:define name="content">
+    <h3>Manage Employees</h3>
+    <h:messages infoStyle="color:#166534" errorStyle="color:#b91c1c"/>
+
+    <h:form styleClass="box">
+      Full name <h:inputText value="#{employeeBean.current.fullName}" required="true"/>
+      Salary <h:inputText value="#{employeeBean.current.salary}" required="true" size="10"/>
+      Department
+      <h:selectOneMenu value="#{employeeBean.departmentId}" required="true">
+        <f:selectItem itemLabel="-- select --" noSelectionOption="true"/>
+        <f:selectItems value="#{employeeBean.departments}" var="d"
+                       itemValue="#{d.id}" itemLabel="#{d.code} - #{d.name}"/>
+      </h:selectOneMenu>
+      <h:commandButton value="Save" action="#{employeeBean.save}"/>
+      <h:link outcome="employees" value="Cancel"/>
+    </h:form>
+
+    <h:form>
+      <h:dataTable value="#{employeeBean.employees}" var="e" styleClass="grid">
+        <h:column><f:facet name="header">Name</f:facet>#{e.fullName}</h:column>
+        <h:column><f:facet name="header">Department</f:facet>#{e.department.code}</h:column>
+        <h:column>
+          <f:facet name="header">Salary</f:facet>
+          <h:outputText value="#{e.salary}"><f:convertNumber pattern="$#,##0.00"/></h:outputText>
+        </h:column>
+        <h:column>
+          <h:commandLink value="Edit" action="#{employeeBean.edit(e)}"/> |
+          <h:commandLink value="Delete" action="#{employeeBean.delete(e)}"
+                         onclick="return confirm('Delete this employee?');"/>
+        </h:column>
+      </h:dataTable>
+    </h:form>
+  </ui:define>
+</ui:composition>
